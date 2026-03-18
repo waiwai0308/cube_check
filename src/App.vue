@@ -23,39 +23,82 @@ const CLEARING_COLORS = [
   '#ffd0a8',
 ]
 
+const THEME_PRESETS = {
+  macaron: {
+    label: '馬卡龍',
+    description: '柔和、奶油感的糖果配色',
+    colors: {
+      big_square: '#7bdff2',
+      l_shape: '#ffb86c',
+      z_shape: '#ff7aa2',
+      s_shape: '#8ce99a',
+      diag_2: '#82cfff',
+      diag_3: '#f7a8ff',
+      rect: '#6ee7d8',
+      line_3: '#b8a1ff',
+      square_2: '#5ad1e6',
+      single: '#ffd86b',
+      t_shape: '#d8b4fe',
+      l_small: '#ff9f9f',
+      line_4: '#74c0fc',
+      line_5: '#3db8ff',
+    }
+  },
+  retro_arcade: {
+    label: '復古電玩',
+    description: '高對比霓虹，街機感更強',
+    colors: {
+      big_square: '#00e5ff',
+      l_shape: '#ff9e00',
+      z_shape: '#ff006e',
+      s_shape: '#70e000',
+      diag_2: '#00bbf9',
+      diag_3: '#ff4dff',
+      rect: '#00f5d4',
+      line_3: '#9b5de5',
+      square_2: '#00d1ff',
+      single: '#fee440',
+      t_shape: '#c77dff',
+      l_small: '#ff595e',
+      line_4: '#3a86ff',
+      line_5: '#0066ff',
+    }
+  }
+}
+
 // -- Block Shapes Definitions --
 const SHAPES = [
-  { name: 'big_square', cells: [[1, 1, 1], [1, 1, 1], [1, 1, 1]], color: '#7bdff2' },
-  { name: 'l_shape_left', cells: [[1, 0, 0], [1, 0, 0], [1, 1, 1]], color: '#ffb86c' },
-  { name: 'l_shape_up', cells: [[1, 1, 1], [1, 0, 0], [1, 0, 0]], color: '#ffb86c' },
-  { name: 'l_shape_right', cells: [[1, 1, 1], [0, 0, 1], [0, 0, 1]], color: '#ffb86c' },
-  { name: 'l_shape_down', cells: [[0, 0, 1], [0, 0, 1], [1, 1, 1]], color: '#ffb86c' },
-  { name: 'z_shape', cells: [[1, 1, 0], [0, 1, 1]], color: '#ff7aa2' },
-  { name: 'z_shape_vertical', cells: [[0, 1], [1, 1], [1, 0]], color: '#ff7aa2' },
-  { name: 's_shape', cells: [[0, 1, 1], [1, 1, 0]], color: '#8ce99a' },
-  { name: 's_shape_vertical', cells: [[1, 0], [1, 1], [0, 1]], color: '#8ce99a' },
-  { name: 'diag_2_main', cells: [[1, 0], [0, 1]], color: '#82cfff' },
-  { name: 'diag_2_anti', cells: [[0, 1], [1, 0]], color: '#82cfff' },
-  { name: 'diag_3_main', cells: [[1, 0, 0], [0, 1, 0], [0, 0, 1]], color: '#f7a8ff' },
-  { name: 'diag_3_anti', cells: [[0, 0, 1], [0, 1, 0], [1, 0, 0]], color: '#f7a8ff' },
-  { name: 'rect_2x3', cells: [[1, 1, 1], [1, 1, 1]], color: '#6ee7d8' },
-  { name: 'rect_3x2', cells: [[1, 1], [1, 1], [1, 1]], color: '#6ee7d8' },
-  { name: 'i_row_3', cells: [[1, 1, 1]], color: '#b8a1ff' },
-  { name: 'i_col_3', cells: [[1], [1], [1]], color: '#b8a1ff' },
-  { name: 'square_2', cells: [[1, 1], [1, 1]], color: '#5ad1e6' },
-  { name: 'single', cells: [[1]], color: '#ffd86b' },
-  { name: 't_shape_up', cells: [[0, 1, 0], [1, 1, 1]], color: '#d8b4fe' },
-  { name: 't_shape_right', cells: [[1, 0], [1, 1], [1, 0]], color: '#d8b4fe' },
-  { name: 't_shape_down', cells: [[1, 1, 1], [0, 1, 0]], color: '#d8b4fe' },
-  { name: 't_shape_left', cells: [[0, 1], [1, 1], [0, 1]], color: '#d8b4fe' },
-  { name: 'l_small_left', cells: [[1, 0], [1, 1]], color: '#ff9f9f' },
-  { name: 'l_small_up', cells: [[1, 1], [1, 0]], color: '#ff9f9f' },
-  { name: 'l_small_right', cells: [[1, 1], [0, 1]], color: '#ff9f9f' },
-  { name: 'l_small_down', cells: [[0, 1], [1, 1]], color: '#ff9f9f' },
-  { name: 'i_row_4', cells: [[1, 1, 1, 1]], color: '#74c0fc' },
-  { name: 'i_col_4', cells: [[1], [1], [1], [1]], color: '#74c0fc' },
-  { name: 'i_row_5', cells: [[1, 1, 1, 1, 1]], color: '#3db8ff' },
-  { name: 'i_col_5', cells: [[1], [1], [1], [1], [1]], color: '#3db8ff' },
+  { name: 'big_square', themeKey: 'big_square', cells: [[1, 1, 1], [1, 1, 1], [1, 1, 1]] },
+  { name: 'l_shape_left', themeKey: 'l_shape', cells: [[1, 0, 0], [1, 0, 0], [1, 1, 1]] },
+  { name: 'l_shape_up', themeKey: 'l_shape', cells: [[1, 1, 1], [1, 0, 0], [1, 0, 0]] },
+  { name: 'l_shape_right', themeKey: 'l_shape', cells: [[1, 1, 1], [0, 0, 1], [0, 0, 1]] },
+  { name: 'l_shape_down', themeKey: 'l_shape', cells: [[0, 0, 1], [0, 0, 1], [1, 1, 1]] },
+  { name: 'z_shape', themeKey: 'z_shape', cells: [[1, 1, 0], [0, 1, 1]] },
+  { name: 'z_shape_vertical', themeKey: 'z_shape', cells: [[0, 1], [1, 1], [1, 0]] },
+  { name: 's_shape', themeKey: 's_shape', cells: [[0, 1, 1], [1, 1, 0]] },
+  { name: 's_shape_vertical', themeKey: 's_shape', cells: [[1, 0], [1, 1], [0, 1]] },
+  { name: 'diag_2_main', themeKey: 'diag_2', cells: [[1, 0], [0, 1]] },
+  { name: 'diag_2_anti', themeKey: 'diag_2', cells: [[0, 1], [1, 0]] },
+  { name: 'diag_3_main', themeKey: 'diag_3', cells: [[1, 0, 0], [0, 1, 0], [0, 0, 1]] },
+  { name: 'diag_3_anti', themeKey: 'diag_3', cells: [[0, 0, 1], [0, 1, 0], [1, 0, 0]] },
+  { name: 'rect_2x3', themeKey: 'rect', cells: [[1, 1, 1], [1, 1, 1]] },
+  { name: 'rect_3x2', themeKey: 'rect', cells: [[1, 1], [1, 1], [1, 1]] },
+  { name: 'i_row_3', themeKey: 'line_3', cells: [[1, 1, 1]] },
+  { name: 'i_col_3', themeKey: 'line_3', cells: [[1], [1], [1]] },
+  { name: 'square_2', themeKey: 'square_2', cells: [[1, 1], [1, 1]] },
+  { name: 'single', themeKey: 'single', cells: [[1]] },
+  { name: 't_shape_up', themeKey: 't_shape', cells: [[0, 1, 0], [1, 1, 1]] },
+  { name: 't_shape_right', themeKey: 't_shape', cells: [[1, 0], [1, 1], [1, 0]] },
+  { name: 't_shape_down', themeKey: 't_shape', cells: [[1, 1, 1], [0, 1, 0]] },
+  { name: 't_shape_left', themeKey: 't_shape', cells: [[0, 1], [1, 1], [0, 1]] },
+  { name: 'l_small_left', themeKey: 'l_small', cells: [[1, 0], [1, 1]] },
+  { name: 'l_small_up', themeKey: 'l_small', cells: [[1, 1], [1, 0]] },
+  { name: 'l_small_right', themeKey: 'l_small', cells: [[1, 1], [0, 1]] },
+  { name: 'l_small_down', themeKey: 'l_small', cells: [[0, 1], [1, 1]] },
+  { name: 'i_row_4', themeKey: 'line_4', cells: [[1, 1, 1, 1]] },
+  { name: 'i_col_4', themeKey: 'line_4', cells: [[1], [1], [1], [1]] },
+  { name: 'i_row_5', themeKey: 'line_5', cells: [[1, 1, 1, 1, 1]] },
+  { name: 'i_col_5', themeKey: 'line_5', cells: [[1], [1], [1], [1], [1]] },
 ]
 
 const SHAPE_OPTIONS = [
@@ -67,8 +110,11 @@ const SHAPE_OPTIONS = [
   }))
 ]
 
+const activeTheme = ref('macaron')
+
 const createPieceFromShape = (shape, slotConfig) => ({
   ...shape,
+  color: THEME_PRESETS[activeTheme.value].colors[shape.themeKey],
   id: Math.random(),
   slotId: slotConfig.slotId,
   generationMode: slotConfig.mode,
@@ -104,16 +150,20 @@ const cloneGridState = (cells) => cells.map(cell => ({
   clearingColor: null
 }))
 
-const clonePiece = (piece) => ({
-  ...piece,
-  cells: piece.cells.map(row => [...row])
-})
+const clonePiece = (piece) => {
+  if (!piece) return null
+
+  return {
+    ...piece,
+    cells: piece.cells.map(row => [...row])
+  }
+}
 
 const clonePieces = (pieces) => pieces.map(clonePiece)
 const cloneSlotConfigs = (configs) => configs.map(config => ({ ...config }))
 
 const moveHistory = ref([])
-const maxUndoSteps = 5
+const maxUndoSteps = 3
 const score = ref(0)
 const displayedScore = ref(0)
 let clearAnimationTimeoutId = null
@@ -137,9 +187,13 @@ const hoverGridIndex = ref(null) // Top-left cell of the drop target
 const cachedBoardRect = ref(null) // For optimized hover checking
 const previewIndices = ref([])
 const activePointerId = ref(null)
+let activeDragTarget = null
 const shapePickerState = ref({
   isOpen: false,
   slotId: null
+})
+const settingsState = ref({
+  isOpen: false
 })
 const showPaintHint = ref(false)
 
@@ -168,6 +222,7 @@ const startDragPiece = (e, piece) => {
   mousePos.value = { x: clientX, y: clientY }
   
   const target = e.currentTarget
+  activeDragTarget = target
   if (target?.setPointerCapture && e.pointerId !== undefined) {
     target.setPointerCapture(e.pointerId)
   }
@@ -201,6 +256,26 @@ const startDragPiece = (e, piece) => {
   scheduleDragFrame()
 }
 
+const resetDragState = () => {
+  if (
+    activeDragTarget?.releasePointerCapture &&
+    activePointerId.value !== null &&
+    activeDragTarget.hasPointerCapture?.(activePointerId.value)
+  ) {
+    activeDragTarget.releasePointerCapture(activePointerId.value)
+  }
+
+  activeDragTarget = null
+  isDraggingPiece.value = false
+  draggedPiece.value = null
+  draggedSourceId.value = null
+  activePointerId.value = null
+  dragAnchorRatio.value = { x: 0.5, y: 0.5 }
+  hoverGridIndex.value = null
+  cachedBoardRect.value = null
+  clearPreview()
+}
+
 const openShapePicker = (slotId) => {
   shapePickerState.value = {
     isOpen: true,
@@ -215,8 +290,24 @@ const closeShapePicker = () => {
   }
 }
 
+const openSettings = () => {
+  settingsState.value.isOpen = true
+}
+
+const closeSettings = () => {
+  settingsState.value.isOpen = false
+}
+
 const closePaintHint = () => {
   showPaintHint.value = false
+}
+
+const getThemeColor = (shapeOrThemeKey) => {
+  const themeKey = typeof shapeOrThemeKey === 'string'
+    ? shapeOrThemeKey
+    : shapeOrThemeKey?.themeKey
+
+  return THEME_PRESETS[activeTheme.value].colors[themeKey] || '#ffffff'
 }
 
 const getSlotConfigById = (slotId) => slotConfigs.value.find(config => config.slotId === slotId)
@@ -227,6 +318,35 @@ const getSlotLabel = (piece) => {
   }
 
   return '隨機'
+}
+
+const getSlotLabelFromConfig = (slotConfig) => {
+  if (slotConfig.mode === 'fixed' && slotConfig.fixedShapeName) {
+    return `${slotConfig.fixedShapeName}`
+  }
+
+  return '隨機'
+}
+
+const applyThemeToAvailablePieces = () => {
+  availablePieces.value = availablePieces.value.map(piece => {
+    if (!piece) return null
+    return {
+      ...piece,
+      color: getThemeColor(piece)
+    }
+  })
+
+  if (draggedPiece.value) {
+    draggedPiece.value = {
+      ...draggedPiece.value,
+      color: getThemeColor(draggedPiece.value)
+    }
+  }
+}
+
+const selectTheme = (themeKey) => {
+  activeTheme.value = themeKey
 }
 
 const selectShapeForSlot = (optionKey) => {
@@ -241,7 +361,9 @@ const selectShapeForSlot = (optionKey) => {
     : { ...slotConfigs.value[slotIndex], mode: 'fixed', fixedShapeName: optionKey }
 
   slotConfigs.value[slotIndex] = nextConfig
-  availablePieces.value[slotIndex] = createPieceForSlot(nextConfig)
+  if (availablePieces.value[slotIndex]) {
+    availablePieces.value[slotIndex] = createPieceForSlot(nextConfig)
+  }
   closeShapePicker()
 }
 
@@ -467,10 +589,14 @@ const placePiece = () => {
     }
     
     // Replace the piece in the shelf
-    const pIndex = availablePieces.value.findIndex(p => p.id === draggedPiece.value.id)
+    const pIndex = availablePieces.value.findIndex(p => p?.id === draggedPiece.value.id)
     const slotConfig = getSlotConfigById(draggedPiece.value.slotId)
     if (pIndex !== -1 && slotConfig) {
-      availablePieces.value[pIndex] = createPieceForSlot(slotConfig)
+      availablePieces.value[pIndex] = null
+    }
+
+    if (availablePieces.value.every(piece => piece === null)) {
+      availablePieces.value = slotConfigs.value.map(createPieceForSlot)
     }
     
     checkLines()
@@ -550,14 +676,7 @@ const undoLastMove = () => {
   slotConfigs.value = cloneSlotConfigs(previousSnapshot.slotConfigs ?? createDefaultSlotConfigs())
   score.value = previousSnapshot.score ?? 0
 
-  isDraggingPiece.value = false
-  draggedPiece.value = null
-  draggedSourceId.value = null
-  activePointerId.value = null
-  dragAnchorRatio.value = { x: 0.5, y: 0.5 }
-  hoverGridIndex.value = null
-  cachedBoardRect.value = null
-  clearPreview()
+  resetDragState()
 }
 
 const stopEverything = () => {
@@ -569,15 +688,8 @@ const stopEverything = () => {
   if (isDraggingPiece.value) {
     placePiece()
   }
-  isDraggingPiece.value = false
-  draggedPiece.value = null
-  draggedSourceId.value = null
-  activePointerId.value = null
-  dragAnchorRatio.value = { x: 0.5, y: 0.5 }
   isPainting.value = false
-  hoverGridIndex.value = null
-  cachedBoardRect.value = null
-  clearPreview()
+  resetDragState()
 }
 
 const clearGrid = () => {
@@ -586,6 +698,8 @@ const clearGrid = () => {
     clearAnimationTimeoutId = null
   }
   grid.value.forEach(cell => cell.filled = false)
+  availablePieces.value = slotConfigs.value.map(createPieceForSlot)
+  resetDragState()
   moveHistory.value = []
   score.value = 0
 }
@@ -688,6 +802,10 @@ const selectedSlotConfig = computed(() => {
 watch(score, (nextScore) => {
   animateDisplayedScore(nextScore)
 }, { immediate: true })
+
+watch(activeTheme, () => {
+  applyThemeToAvailablePieces()
+})
 </script>
 
 <template>
@@ -747,6 +865,52 @@ watch(score, (nextScore) => {
       <div class="score">{{ formattedDisplayedScore }}</div>
     </div>
 
+    <Teleport to="body">
+      <div
+        v-if="settingsState.isOpen"
+        class="settings-backdrop"
+        @click="closeSettings"
+      >
+        <div class="settings-modal" @click.stop>
+          <button
+            type="button"
+            class="settings-close"
+            aria-label="關閉設定"
+            @click="closeSettings"
+          >
+            ×
+          </button>
+
+          <div class="settings-header">
+            <h3>主題設定</h3>
+            <p>切換底部方塊與選擇視窗的配色風格。</p>
+          </div>
+
+          <div class="theme-grid">
+            <button
+              v-for="(theme, themeKey) in THEME_PRESETS"
+              :key="themeKey"
+              type="button"
+              class="theme-card"
+              :class="{ 'is-selected': activeTheme === themeKey }"
+              @click="selectTheme(themeKey)"
+            >
+              <div class="theme-swatches">
+                <span
+                  v-for="(color, colorKey) in Object.values(theme.colors).slice(0, 6)"
+                  :key="`${themeKey}-${colorKey}`"
+                  class="theme-swatch"
+                  :style="{ backgroundColor: color }"
+                ></span>
+              </div>
+              <strong>{{ theme.label }}</strong>
+              <span>{{ theme.description }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </Teleport>
+
     <div class="content">
       <!-- Main Board -->
       <div 
@@ -779,17 +943,21 @@ watch(score, (nextScore) => {
         :class="{ 'is-dragging': isDraggingPiece }"
       >
         <div
-          v-for="piece in availablePieces"
-          :key="piece.id"
+          v-for="(piece, slotIndex) in availablePieces"
+          :key="slotConfigs[slotIndex].slotId"
           class="piece-slot"
         >
           <div class="piece-slot-inner">
             <div
               class="piece-preview-area"
-              @pointerdown="startDragPiece($event, piece)"
+              :class="{ 'is-empty': !piece }"
+              @pointerdown="piece && startDragPiece($event, piece)"
+              @pointerup="stopEverything"
+              @pointercancel="stopEverything"
+              @lostpointercapture="stopEverything"
             >
               <div
-                v-if="draggedSourceId !== piece.id"
+                v-if="piece && draggedSourceId !== piece.id"
                 class="piece-container"
                 :style="getPiecePreviewStyle(piece)"
               >
@@ -812,7 +980,7 @@ watch(score, (nextScore) => {
               <div
                 v-else
                 class="piece-placeholder"
-                :style="getPiecePreviewStyle(piece)"
+                :style="piece ? getPiecePreviewStyle(piece) : undefined"
                 aria-hidden="true"
               ></div>
             </div>
@@ -820,9 +988,9 @@ watch(score, (nextScore) => {
             <button
               type="button"
               class="piece-config-btn"
-              @click="openShapePicker(piece.slotId)"
+              @click="openShapePicker(slotConfigs[slotIndex].slotId)"
             >
-              {{ getSlotLabel(piece) }}
+              {{ piece ? getSlotLabel(piece) : getSlotLabelFromConfig(slotConfigs[slotIndex]) }}
             </button>
           </div>
         </div>
@@ -881,7 +1049,7 @@ watch(score, (nextScore) => {
                           :key="cIndex"
                           class="shape-option-cell"
                           :class="{ 'is-active': cell }"
-                          :style="cell ? { backgroundColor: getShapeByName(option.key)?.color } : {}"
+                          :style="cell ? { backgroundColor: getThemeColor(getShapeByName(option.key)) } : {}"
                         ></div>
                       </div>
                     </template>
@@ -927,11 +1095,32 @@ watch(score, (nextScore) => {
           class="clear-btn"
           :disabled="!canUndo"
           @click="undoLastMove"
+          :aria-label="`恢復上一步，剩餘 ${undoStepsLeft} / ${maxUndoSteps}`"
+          :title="`恢復上一步 ${undoStepsLeft}/${maxUndoSteps}`"
         >
-          <span class="btn-text">恢復上一步 {{ undoStepsLeft }}/{{ maxUndoSteps }}</span>
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 14 4 9m0 0 5-5M4 9h9a7 7 0 1 1 0 14h-1" />
+            </svg>
+          </span>
+          <span class="btn-badge">{{ undoStepsLeft }}</span>
         </button>
-        <button class="clear-btn" @click="clearGrid">
-          <span class="btn-text">清除畫板</span>
+        <button class="clear-btn" @click="clearGrid" aria-label="清除畫板" title="清除畫板">
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9.2 6.2 8.6 8.6a2 2 0 0 1 0 2.8l-.8.8a2 2 0 0 1-2.8 0l-8.6-8.6a2 2 0 0 1 0-2.8l.8-.8a2 2 0 0 1 2.8 0Z" />
+              <path d="M13.4 18.2 18.8 12.8" />
+              <path d="M4 20h8.5" />
+            </svg>
+          </span>
+        </button>
+        <button class="clear-btn" @click="openSettings" aria-label="開啟主題設定" title="主題設定">
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.325 4.317a1.724 1.724 0 0 1 3.35 0 1.724 1.724 0 0 0 2.573 1.066 1.724 1.724 0 0 1 2.898 1.675 1.724 1.724 0 0 0 .72 2.774 1.724 1.724 0 0 1 0 3.336 1.724 1.724 0 0 0-.72 2.774 1.724 1.724 0 0 1-2.898 1.675 1.724 1.724 0 0 0-2.573 1.066 1.724 1.724 0 0 1-3.35 0 1.724 1.724 0 0 0-2.573-1.066 1.724 1.724 0 0 1-2.898-1.675 1.724 1.724 0 0 0-.72-2.774 1.724 1.724 0 0 1 0-3.336 1.724 1.724 0 0 0 .72-2.774 1.724 1.724 0 0 1 2.898-1.675 1.724 1.724 0 0 0 2.573-1.066Z" />
+              <path d="M12 15.25A3.25 3.25 0 1 0 12 8.75a3.25 3.25 0 0 0 0 6.5Z" />
+            </svg>
+          </span>
         </button>
       </div>
     </div>
@@ -1121,11 +1310,110 @@ body {
   min-width: 7ch;
 }
 
+.settings-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 12500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(7, 12, 24, 0.58);
+  backdrop-filter: blur(12px);
+}
+
+.settings-modal {
+  position: relative;
+  width: min(92vw, 520px);
+  padding: 28px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(45, 60, 98, 0.97), rgba(28, 38, 67, 0.98));
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.settings-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.settings-header h3 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.settings-header p {
+  margin: 8px 0 0;
+  color: rgba(255, 255, 255, 0.74);
+  line-height: 1.5;
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.theme-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+  cursor: pointer;
+  text-align: left;
+}
+
+.theme-card.is-selected {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.theme-card strong {
+  font-size: 15px;
+}
+
+.theme-card span {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.theme-swatches {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.theme-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
 .content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 12px;
   width: 100%;
   padding-bottom: 24px;
 }
@@ -1179,6 +1467,7 @@ body {
   box-shadow: none;
   transform: none;
   z-index: 10;
+  overflow: visible;
 }
 
 .grid-cell.is-clearing .cell-inner {
@@ -1195,8 +1484,23 @@ body {
     0 0 20px color-mix(in srgb, var(--clearing-color, #ffd7e5) 58%, white 42%),
     0 0 28px color-mix(in srgb, var(--clearing-color, #ffd7e5) 42%, white 58%);
   animation:
-    clearing-block 0.42s ease-out forwards,
-    clearing-rainbow 0.42s linear forwards;
+    clearing-charge 0.16s ease-out forwards,
+    clearing-block 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    clearing-rainbow 0.46s linear forwards;
+  transform-origin: center;
+}
+
+.grid-cell.is-clearing::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--clearing-color, #ffd7e5) 70%, white 30%) 0%, transparent 68%);
+  opacity: 0;
+  transform: scale(0.5);
+  animation: clearing-burst 0.46s ease-out forwards;
+  pointer-events: none;
 }
 
 @keyframes clearing-block {
@@ -1205,15 +1509,33 @@ body {
     transform: scale(1);
     filter: saturate(1) brightness(1);
   }
-  45% {
+  35% {
     opacity: 1;
-    transform: scale(1.1);
-    filter: saturate(1.18) brightness(1.04);
+    transform: scale(1.16) rotate(2deg);
+    filter: saturate(1.28) brightness(1.1);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.96) rotate(-2deg);
+    filter: saturate(1.4) brightness(1.18);
   }
   100% {
     opacity: 0;
-    transform: scale(0.78) rotate(4deg);
-    filter: saturate(1.32) brightness(1.08);
+    transform: scale(1.35) rotate(8deg);
+    filter: saturate(1.6) brightness(1.28);
+  }
+}
+
+@keyframes clearing-charge {
+  0% {
+    box-shadow:
+      0 0 0 color-mix(in srgb, var(--clearing-color, #ffd7e5) 0%, white 100%);
+  }
+  100% {
+    box-shadow:
+      0 0 14px color-mix(in srgb, var(--clearing-color, #ffd7e5) 88%, white 12%),
+      0 0 26px color-mix(in srgb, var(--clearing-color, #ffd7e5) 62%, white 38%),
+      0 0 38px color-mix(in srgb, var(--clearing-color, #ffd7e5) 40%, white 60%);
   }
 }
 
@@ -1236,6 +1558,21 @@ body {
   }
 }
 
+@keyframes clearing-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  38% {
+    opacity: 0.72;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
 /* Piece Shelf Styling */
 .pieces-shelf {
   display: flex;
@@ -1243,13 +1580,13 @@ body {
   align-items: flex-start;
   gap: 20px;
   width: 100%;
-  min-height: calc(var(--preview-cell-size) * 5 + 76px);
+  min-height: calc(var(--preview-cell-size) * 5 + 55px);
   pointer-events: none;
 }
 
 .piece-slot {
   width: calc(var(--preview-cell-size) * 5 + 28px);
-  min-height: calc(var(--preview-cell-size) * 5 + 76px);
+  min-height: calc(var(--preview-cell-size) * 5 + 55px);
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -1479,6 +1816,15 @@ body {
 }
 
 @media (max-width: 640px) {
+  .settings-modal {
+    padding: 22px;
+    border-radius: 24px;
+  }
+
+  .theme-grid {
+    grid-template-columns: 1fr;
+  }
+
   .paint-hint-backdrop {
     padding: 18px;
   }
@@ -1586,13 +1932,17 @@ body {
 }
 
 .clear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 10px 24px;
-  border-radius: 40px;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: 18px;
   color: rgba(255, 255, 255, 0.6);
-  font-size: 13px;
-  font-weight: 500;
   cursor: pointer;
   backdrop-filter: blur(12px);
   transition: all 0.3s ease;
@@ -1608,6 +1958,43 @@ body {
   cursor: not-allowed;
 }
 
+.btn-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.9;
+}
+
+.btn-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.btn-text {
+  line-height: 1;
+}
+
+.btn-badge {
+  position: absolute;
+  right: -6px;
+  top: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffd86b, #ffb86c);
+  color: #26304f;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
 @media (max-width: 640px) {
   .controls {
     gap: 10px;
@@ -1615,15 +2002,18 @@ body {
   }
 
   .clear-btn {
-    min-width: 0;
-    padding: 11px 16px;
-    font-size: 12px;
+    width: 52px;
+    height: 52px;
   }
 
-  .btn-text {
-    display: block;
-    white-space: nowrap;
-    text-align: center;
+  .btn-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .btn-badge {
+    right: -4px;
+    top: -4px;
   }
 }
 </style>
