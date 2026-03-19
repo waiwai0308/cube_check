@@ -30,6 +30,7 @@ const THEME_PRESETS = {
     colors: {
       big_square: '#7bdff2',
       l_shape: '#ffb86c',
+      corner_4: '#7dd87d',
       z_shape: '#ff7aa2',
       s_shape: '#8ce99a',
       diag_2: '#82cfff',
@@ -50,6 +51,7 @@ const THEME_PRESETS = {
     colors: {
       big_square: '#00e5ff',
       l_shape: '#ff9e00',
+      corner_4: '#39d98a',
       z_shape: '#ff006e',
       s_shape: '#70e000',
       diag_2: '#00bbf9',
@@ -83,6 +85,10 @@ const SHAPES = [
   { name: 'diag_3_anti', themeKey: 'diag_3', cells: [[0, 0, 1], [0, 1, 0], [1, 0, 0]] },
   { name: 'rect_2x3', themeKey: 'rect', cells: [[1, 1, 1], [1, 1, 1]] },
   { name: 'rect_3x2', themeKey: 'rect', cells: [[1, 1], [1, 1], [1, 1]] },
+  { name: 'corner_4_tl', themeKey: 'corner_4', cells: [[1, 0, 0], [1, 1, 1]] },
+  { name: 'corner_4_bl', themeKey: 'corner_4', cells: [[1, 1, 1], [1, 0, 0]] },
+  { name: 'corner_4_tr', themeKey: 'corner_4', cells: [[0, 0, 1], [1, 1, 1]] },
+  { name: 'corner_4_br', themeKey: 'corner_4', cells: [[1, 1, 1], [0, 0, 1]] },
   { name: 'i_row_3', themeKey: 'line_3', cells: [[1, 1, 1]] },
   { name: 'i_col_3', themeKey: 'line_3', cells: [[1], [1], [1]] },
   { name: 'square_2', themeKey: 'square_2', cells: [[1, 1], [1, 1]] },
